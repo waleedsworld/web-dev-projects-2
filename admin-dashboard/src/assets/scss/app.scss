@@ -1,5 +1,15 @@
 @import "variables";
 
+// Light-mode defaults for the theme CSS variables. Without these the
+// sidebar/topbar background is undefined (only .dark defines them) and
+// renders transparent — which shows up the moment the mobile drawer
+// slides over page content.
+:root {
+  --bs-body-bg: #{$body-bg};
+  --bs-body-color: #{$body-color};
+  --bs-container-bg: #{$container-bg};
+}
+
 body {
   background-color: var(--bs-body-bg);
 }
@@ -212,4 +222,109 @@ a {
   margin-bottom: 24px;
   box-shadow: 0 0.75rem 1.5rem rgb(18 38 63 / 3%);
   border: none;
+}
+
+/* ===== Responsive layout + sidebar toggle ===== */
+#page-topbar,
+.footer,
+#sidebar-menu,
+.menu,
+.main-content {
+  transition: transform 0.3s ease, left 0.3s ease, margin 0.3s ease;
+}
+
+/* Overlay behind the drawer on small screens */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1040;
+}
+
+/* Disabled ("coming soon") menu items read as inert, not clickable */
+.menu-item.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Active nav item highlight */
+.menu-item.active {
+  background-color: rgba($primary, 0.12);
+  font-weight: 600;
+}
+
+/* Desktop: hamburger collapses the sidebar off-canvas */
+@media (min-width: 992px) {
+  body:not(.nav-open) {
+    #sidebar-menu,
+    .menu {
+      transform: translateX(-100%);
+    }
+    #page-topbar,
+    .footer {
+      left: 0;
+    }
+    .main-content {
+      margin-left: 0;
+    }
+  }
+}
+
+/* Mobile / tablet: sidebar is an off-canvas drawer */
+@media (max-width: 991.98px) {
+  #sidebar-menu,
+  .menu {
+    transform: translateX(-100%);
+    z-index: 1050;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.15);
+  }
+  #page-topbar,
+  .footer {
+    left: 0;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .page-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  body.nav-open {
+    #sidebar-menu,
+    .menu {
+      transform: translateX(0);
+    }
+    .sidebar-overlay {
+      display: block;
+    }
+  }
+}
+
+/* ===== Sidebar panel: one solid surface so the brand never gets
+   painted over and the mobile drawer isn't see-through ===== */
+.menu {
+  top: 0;
+  bottom: 0;
+  background-color: var(--bs-container-bg, #fff);
+  box-shadow: 0 0.75rem 1.5rem rgb(18 38 63 / 3%);
+  overflow-y: auto;
+}
+#sidebar-menu {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* ===== Dark-mode contrast: muted labels/values were nearly invisible ===== */
+body.dark {
+  .text-muted,
+  .card-title,
+  small {
+    color: rgba(255, 255, 255, 0.75) !important;
+  }
+  .breadcrumb-item,
+  .breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.85);
+  }
 }

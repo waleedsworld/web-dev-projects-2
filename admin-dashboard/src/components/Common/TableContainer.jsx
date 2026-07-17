@@ -80,18 +80,23 @@ gotoPage(page);
 };
 return (
 <>
-  <Row className="mb-2">
-    <Col md={customPageSizeOptions ? 2 : 1}>
+  <Row className="mb-3">
+    <Col xs="auto">
       <select
         className="form-select"
+        style={{ minWidth: 120 }}
         value={pageSize}
         onChange={onChangeInSelect}
+        aria-label="Rows per page"
       >
-        {[10, 20, 30, 40, 50].map(pageSize => (
-          <option key={pageSize} value={pageSize}>
-            Show {pageSize}
-          </option>
-        ))}
+        {[...new Set([customPageSize, 10, 20, 30, 40, 50])]
+          .filter(Boolean)
+          .sort((a, b) => a - b)
+          .map(size => (
+            <option key={size} value={size}>
+              Show {size}
+            </option>
+          ))}
       </select>
     </Col>
   </Row>
