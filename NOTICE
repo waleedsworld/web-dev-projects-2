@@ -1,0 +1,24 @@
+NOTICE — Third-party attribution
+================================
+
+This repository (`web-dev-projects-2`) contains an archived copy of a
+React admin-dashboard project that was ORIGINALLY CREATED BY A THIRD PARTY:
+
+    Original author: judygab
+    Original author profile: https://github.com/judygab
+
+The dashboard code under `admin-dashboard/` is the work of the original
+author and was preserved here as a personal learning reference under the
+`waleedsworld` account. This account does NOT claim authorship of the
+original dashboard.
+
+Only light, clearly-labeled maintenance has been applied to keep the code
+runnable on current tooling (see the repository's commit history and the
+"Maintenance applied to this archive" section of README.md). None of that
+maintenance constitutes original authorship of the underlying project.
+
+For the canonical version of this project, and for any licensing or usage
+terms, please refer to the original author's own repositories and channels.
+
+If you are the original author and would like this archived copy amended or
+removed, please open an issue on this repository.
